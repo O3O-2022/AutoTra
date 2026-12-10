@@ -1,6 +1,13 @@
 # AutoTra — 영상 속 글자 AI 번역
 
 <p align="center">
+  <b>한국어</b> ·
+  <a href="README.en.md">English</a> ·
+  <a href="README.ja.md">日本語</a> ·
+  <a href="README.zh-CN.md">简体中文</a>
+</p>
+
+<p align="center">
   <img src="docs/images/hero.svg" width="100%" alt="영상 장면 속 영어 제목·표지판·자막이 같은 자리에서 한국어로 바뀌는 예시 그림">
 </p>
 
@@ -10,6 +17,11 @@
   <a href="#번역-ai-선택">번역 AI 선택</a> ·
   <a href="#폴더-구조">폴더 구조</a> ·
   <a href="#속도-rtx-3060-12gb-720p-테스트-영상">속도</a>
+</p>
+
+<p align="center">
+  <a href="https://discord.gg/fQasmAYw9D"><img src="https://img.shields.io/badge/Discord-%EC%B0%B8%EC%97%AC-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3DA639" alt="License: MIT"></a>
 </p>
 
 영상 화면에 박혀 있는 글자(하드 자막·표지판·간판·제목·게임 UI 등)를 AI로 찾아서,
@@ -162,6 +174,10 @@ AutoTra/
 | 글자 찾기 | 약 27 fps |
 | 원문 확인 + 번역 + 검수 (로컬) | 글자 5개에 약 30초 |
 | 영상 출력 | 배경이 멈춘 장면은 빠름(지운 결과 재사용), 배경이 계속 움직이면 글자 하나당 프레임마다 LaMa 약 0.1초 |
+
+## 문의 · 커뮤니티
+
+질문, 버그 제보, 의견은 [디스코드](https://discord.gg/fQasmAYw9D)로 보내 주세요.
 
 ## 라이선스
 
