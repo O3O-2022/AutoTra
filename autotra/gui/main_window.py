@@ -218,7 +218,7 @@ class MainWindow(QMainWindow):
         f.addRow("로컬 이미지 확인 모델", self.vlm_combo)
         f.addRow("Claude 모델", self.claude_model)
         self.read_check = QCheckBox("AI가 글자 이미지를 직접 보고 OCR 오류 고치기")
-        self.review_pass = QCheckBox("번역 후 한 번 더 감수 (번역투·어색한 문장 교정)")
+        self.review_pass = QCheckBox("번역 후 한 번 더 검수 (번역투·어색한 문장 교정)")
         f.addRow(self.read_check)
         f.addRow(self.review_pass)
         self.glossary = QPlainTextEdit()

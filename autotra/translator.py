@@ -1,7 +1,7 @@
-"""② AI 번역: 원문 확인(비전 AI) → 영상 전체 문맥으로 번역 → 감수.
+"""② AI 번역: 원문 확인(비전 AI) → 영상 전체 문맥으로 번역 → 검수.
 
 엔진
-- ollama : 로컬 (qwen2.5vl:7b 로 글자 이미지 확인, exaone3.5:7.8b(한국어 특화) 로 번역·감수)
+- ollama : 로컬 (qwen2.5vl:7b 로 글자 이미지 확인, exaone3.5:7.8b(한국어 특화) 로 번역·검수)
 - claude : Claude API (이미지 확인·번역 모두 Claude, 가장 자연스러움)
 
 번역은 JSON 대신 "[번호] 번역문" 줄 형식으로 주고받는다.
@@ -547,7 +547,7 @@ def review(proj: Project, s: Settings, eng: Engine, progress=None, cancel=None, 
     groups: dict[str, list[Track]] = {}
     for t in pool:
         groups.setdefault(norm_text(t.text) or f"#{t.id}", []).append(t)
-    targets = [g[0] for g in groups.values()]      # 같은 원문은 한 번만 감수
+    targets = [g[0] for g in groups.values()]      # 같은 원문은 한 번만 검수
     B = 60 if isinstance(eng, ClaudeEngine) else 20
     for b0 in range(0, len(targets), B):
         if cancel is not None and cancel.is_set():
@@ -561,7 +561,7 @@ def review(proj: Project, s: Settings, eng: Engine, progress=None, cancel=None, 
         try:
             ans = eng.chat(system, tmpl.format(tgt=tgt_en, rows="\n".join(rows)), 0.1)
         except NET_ERRORS as e:
-            log(f"감수 건너뜀: {e}")
+            log(f"검수 건너뜀: {e}")
             continue
         got = parse_numbered(ans, {t.id for t in chunk})
         for t in chunk:
@@ -578,7 +578,7 @@ def review(proj: Project, s: Settings, eng: Engine, progress=None, cancel=None, 
 
 def run_all(proj: Project, s: Settings, stage: Callable[[str, int, int], None] | None = None,
             cancel: threading.Event | None = None, log=print, only: list[int] | None = None):
-    """원문 확인 → 번역 → 감수. stage(이름, 완료, 전체)로 진행 상황을 알린다."""
+    """원문 확인 → 번역 → 검수. stage(이름, 완료, 전체)로 진행 상황을 알린다."""
     eng = make_engine(s)
     if isinstance(eng, OllamaEngine):
         busy = ollama_busy(s)
@@ -604,10 +604,10 @@ def run_all(proj: Project, s: Settings, stage: Callable[[str, int, int], None] |
             stage("번역", 0, 0)
         translate(proj, s, eng, p("번역"), cancel, log, only)
         if s.review_pass:
-            log("감수: 번역투·어색한 문장을 고칩니다")
+            log("검수: 번역투·어색한 문장을 고칩니다")
             if stage:
-                stage("번역 감수", 0, 0)
-            review(proj, s, eng, p("번역 감수"), cancel, log, only)
+                stage("번역 검수", 0, 0)
+            review(proj, s, eng, p("번역 검수"), cancel, log, only)
         proj.translated_with = eng.name
     finally:
         eng.close()

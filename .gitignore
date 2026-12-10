@@ -15,3 +15,9 @@ tests/*.mp4
 *.mp4
 *.mkv
 *.mov
+
+# 비밀 정보 (API 키 등)
+.env
+.env.*
+*.key
+*.pem
